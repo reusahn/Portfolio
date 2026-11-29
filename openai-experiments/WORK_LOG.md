@@ -229,3 +229,7 @@ Read README → ROADMAP → WORK_LOG → relevant spec before editing. Do not in
 ## 2026-11-27 | Manual editorial pace baseline
 - Added a visitor-selected pace to the validated authored demo, with explicit preview reset on change. [Source commit b6335b720867ad17b1bb4217fe02a69d43cbf5ac](https://github.com/reusahn/Portfolio/commit/b6335b720867ad17b1bb4217fe02a69d43cbf5ac). Branch readback confirmed three source markers; no runtime tests executed.
 - [Fictional A/B/C dialogue](DAILY_DISCUSSIONS/2026-11-27.md), [commit 221b03237b638045eda8bf844a96e6cac775ffae](https://github.com/reusahn/Portfolio/commit/221b03237b638045eda8bf844a96e6cac775ffae). No score, model, footage or user study. Second project reviewed, unchanged. Next: browser and current CI evidence, then model comparison. No unrelated pages or applications changed.
+
+## 2026-11-29 | Offline external edit proposal import
+- [Source commit c1f628cb6aad304054c352979cf61e77aaa0140b](https://github.com/reusahn/Portfolio/commit/c1f628cb6aad304054c352979cf61e77aaa0140b); [spec commit](https://github.com/reusahn/Portfolio/commit/17124941f81e09c53828a14d1acfff9992ecdff3). Branch readback confirmed parse and origin markers; no runtime tests. No live model.
+- [Fictional A/B/C discussion](DAILY_DISCUSSIONS/2026-11-29.md), [commit](https://github.com/reusahn/Portfolio/commit/d8dc01b80beab336a39b126d6119152606c5e4d9). No score. Project two reviewed, deferred pending browser evidence. Next: valid/rejected import and playback browser QA, current CI, then pause comparison. No unrelated pages or applications changed.
