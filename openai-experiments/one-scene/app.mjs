@@ -6,7 +6,7 @@ import {shotDuration,nextShotIndex,shotAnnouncement,filmstripKeyTarget} from "./
 
 const $=selector=>document.querySelector(selector);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
-const state={demoPace:"measured",pov:"friend",focus:"auto",index:0,compare:false,preview:null,playing:false};
+const state={demoPace:"measured",pov:"friend",focus:"auto",index:0,compare:false,preview:null,previewOrigin:"demo",playing:false};
 let playbackTimer=null;
 function stopPlayback(){
   if(playbackTimer!==null){clearTimeout(playbackTimer);playbackTimer=null}
@@ -78,7 +78,7 @@ function renderEditAudit(authored,active){
   const title=el("strong","audit-title","WHAT CHANGED IN THIS CUT");
   const description=el("p","hint","The six canonical facts remain locked. However, an edit can hide facts from the viewer: what the film shows is not the complete event.");
   const columns=el("div","audit-grid");
-  for(const [heading,cut] of [["ORIGINAL",authored],["VALIDATED DEMO",active]]){
+  for(const [heading,cut] of [["ORIGINAL",authored],[state.previewOrigin==="import"?"VALIDATED IMPORT":"VALIDATED DEMO",active]]){
     const block=el("div","audit-column");
     block.append(el("span","small-label",heading));
     block.append(el("p","audit-order",cut.shotOrder.map(id=>SHOTS[id].label).join(" → ")));
@@ -125,9 +125,9 @@ function render(){
   $("#frame").dataset.palette=pov.palette;
   $("#frame").dataset.shot=shotId;
   $("#frame").setAttribute("aria-label","Storyboard shot "+(state.index+1)+": "+shot.label+". Press Left and Right arrow keys to navigate.");
-  $("#cutLabel").textContent="CUT "+labels[state.pov]+" · "+pov.name.toUpperCase()+(state.preview?" / DEMO EDIT":"");
+  $("#cutLabel").textContent="CUT "+labels[state.pov]+" · "+pov.name.toUpperCase()+(state.preview?(state.previewOrigin==="import"?" / IMPORTED EDIT":" / DEMO EDIT"):"");
   const previewStatus=$("#previewStatus");
-  if(previewStatus)previewStatus.textContent=state.preview?"Approved demonstration edit active · "+state.preview.pace+" pace. Not AI-generated.":"Original director-authored cut active.";
+  if(previewStatus)previewStatus.textContent=state.preview?(state.previewOrigin==="import"?"Imported proposal active · source unverified · ":"Authored demonstration active · ")+state.preview.pace+" pace.":"Original director-authored cut active.";
   $("#frameTitle").textContent=shot.label.toUpperCase();
   $("#frameDetail").textContent=shot.detail;
   const provenance=shotProvenance(shotId);
@@ -288,6 +288,26 @@ function init(){
   anchor.parentNode.insertBefore(previewStatus,anchor);
   anchor.parentNode.insertBefore(demoNote,anchor);
   anchor.parentNode.insertBefore(editAudit,anchor);
+  const importLabel=el("label","hint","External edit proposal (JSON; source unverified, no live AI): ");
+  const importInput=el("textarea");
+  importInput.rows=5;importInput.maxLength=4096;
+  importInput.placeholder='{"perspective":"friend","shot_order":["chair","door","envelope","hand"],"caption_id":"absence","pace":"linger"}';
+  importLabel.append(importInput);
+  const importButton=el("button","secondary-button","VALIDATE AND PREVIEW JSON");
+  importButton.type="button";
+  const importStatus=el("p","hint");
+  importStatus.setAttribute("role","status");
+  for(const node of [importLabel,importButton,importStatus])anchor.parentNode.insertBefore(node,anchor);
+  importButton.addEventListener("click",()=>{
+    let proposal;
+    if(importInput.value.length>4096){importStatus.textContent="Proposal too long.";return}
+    try{proposal=JSON.parse(importInput.value)}catch{importStatus.textContent="Invalid JSON. Current cut unchanged.";return}
+    const result=acceptEditProposal(proposal,state.pov);
+    if(!result.ok){importStatus.textContent="Rejected: "+result.errors.join("; ")+". Current cut unchanged.";return}
+    stopPlayback();state.preview=result.edit;state.previewOrigin="import";
+    state.focus="auto";state.index=0;render();
+    importStatus.textContent="Accepted for selected witness. Source unverified; no model was called.";
+  });
   previewButton.addEventListener("click",()=>{
     stopPlayback();
     if(state.preview){state.preview=null;state.index=0;render();return}
@@ -297,7 +317,7 @@ function init(){
     const proposal={perspective:state.pov,shot_order:source,caption_id:captionIds[state.pov],pace:state.demoPace};
     const result=acceptEditProposal(proposal,state.pov);
     if(!result.ok){previewStatus.textContent="Proposal rejected: "+result.errors.join("; ");return}
-    state.preview=result.edit;
+    state.preview=result.edit;state.previewOrigin="demo";
     state.focus="auto";
     state.index=0;
     render();
