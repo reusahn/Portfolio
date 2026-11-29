@@ -74,3 +74,6 @@ The authored storyboard now distinguishes (1) the locked six-fact ledger, (2) th
 
 ## 2026-11-27 — Manual pace baseline
 The authored demo proposal now takes a visitor-selected linger/measured/brisk pace through the existing validator. Changing pace stops playback and clears the preview; the visitor explicitly previews again. This is a manual offline baseline for future model comparison, not AI integration. Browser execution remains unverified. See [daily review](DAILY_DISCUSSIONS/2026-11-27.md).
+
+## 2026-11-29 — External JSON proposal preview
+The storyboard source accepts pasted JSON (maximum 4096 characters), checks the selected witness using the existing contract, and previews accepted plans with an explicit imported/source-unverified label. Rejected input leaves the current cut unchanged. No network call or persistence is added. Browser execution remains unverified. See [daily review](DAILY_DISCUSSIONS/2026-11-29.md).
