@@ -20,7 +20,7 @@ function plainObject(value) {
 /** Reject rather than silently strip unknown keys: model outputs must not smuggle facts or scripts. */
 export function validateEditProposal(input, requestedPerspective) {
   const errors = [];
-  if (!PERSPECTIVES[requestedPerspective]) return {valid:false,errors:["Invalid requested perspective"]};
+  if (typeof requestedPerspective !== "string" || !Object.hasOwn(PERSPECTIVES,requestedPerspective)) return {valid:false,errors:["Invalid requested perspective"]};
   if (!plainObject(input)) return {valid:false,errors:["Expected a plain object"]};
   const keys=Object.keys(input);
   if (keys.length !== KEYS.length || keys.some(k=>!KEYS.includes(k))) errors.push("Unexpected or missing keys");
@@ -30,7 +30,7 @@ export function validateEditProposal(input, requestedPerspective) {
       input.shot_order.length !== 4 ||
       input.shot_order.some(s=>typeof s!=="string"||!allowed.includes(s)) ||
       new Set(input.shot_order).size!==4) errors.push("Invalid shot order");
-  if (!Object.hasOwn(CAPTIONS[requestedPerspective],input.caption_id)) errors.push("Unapproved caption");
+  if (typeof input.caption_id !== "string" || !Object.hasOwn(CAPTIONS[requestedPerspective],input.caption_id)) errors.push("Unapproved caption");
   if (!PACES.includes(input.pace)) errors.push("Invalid pace");
   return {valid:errors.length===0,errors};
 }
