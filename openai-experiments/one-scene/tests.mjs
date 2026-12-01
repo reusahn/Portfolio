@@ -107,3 +107,9 @@ ok("filmstrip rejects invalid indices and lengths",()=>{
   assert.throws(()=>filmstripKeyTarget("ArrowRight",0,0));
 });
 console.log(count,"total checks registered (execution must be verified separately)");
+
+// External JSON regression: reject coercion and inherited witness names without throwing.
+ok("import rejects array caption ID",()=>assert.equal(acceptEditProposal({...proposal,caption_id:["absence"]},"friend").ok,false));
+ok("import rejects object caption ID without coercion",()=>assert.equal(acceptEditProposal({...proposal,caption_id:{toString:null}},"friend").ok,false));
+ok("import rejects inherited witness names",()=>{for(const p of ["constructor","toString","__proto__"])assert.equal(acceptEditProposal({...proposal,perspective:p},p).ok,false)});
+ok("import rejects non-string requested witness",()=>assert.equal(acceptEditProposal(proposal,["friend"]).ok,false));
