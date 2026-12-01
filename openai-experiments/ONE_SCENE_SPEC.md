@@ -77,3 +77,6 @@ The authored demo proposal now takes a visitor-selected linger/measured/brisk pa
 
 ## 2026-11-29 — External JSON proposal preview
 The storyboard source accepts pasted JSON (maximum 4096 characters), checks the selected witness using the existing contract, and previews accepted plans with an explicit imported/source-unverified label. Rejected input leaves the current cut unchanged. No network call or persistence is added. Browser execution remains unverified. See [daily review](DAILY_DISCUSSIONS/2026-11-29.md).
+
+## 2026-12-01 — Strict imported identifier types
+The contract now rejects non-string caption IDs and requested witness identifiers, and checks witness names as own properties. This prevents JSON arrays being coerced into approved caption keys and inherited property names entering the witness lookup. Four regression checks are registered (65 total); execution not verified. See [daily review](DAILY_DISCUSSIONS/2026-12-01.md).
