@@ -62,3 +62,11 @@ export const EDIT_PLAN_SCHEMA=Object.freeze({
 export const CAPTION_IDS=Object.freeze(Object.fromEntries(
   Object.entries(CAPTIONS).map(([k,v])=>[k,Object.freeze(Object.keys(v))])
 ));
+
+/** Parse bounded external text before any UI state mutation. */
+export function parseExternalProposal(text, perspective) {
+  if (typeof text !== "string" || text.length > 4096) return {ok:false,errors:["Invalid or oversized proposal text"]};
+  let proposal;
+  try { proposal=JSON.parse(text); } catch { return {ok:false,errors:["Invalid JSON"]}; }
+  return acceptEditProposal(proposal,perspective);
+}
