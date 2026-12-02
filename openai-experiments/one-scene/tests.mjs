@@ -113,3 +113,9 @@ ok("import rejects array caption ID",()=>assert.equal(acceptEditProposal({...pro
 ok("import rejects object caption ID without coercion",()=>assert.equal(acceptEditProposal({...proposal,caption_id:{toString:null}},"friend").ok,false));
 ok("import rejects inherited witness names",()=>{for(const p of ["constructor","toString","__proto__"])assert.equal(acceptEditProposal({...proposal,perspective:p},p).ok,false)});
 ok("import rejects non-string requested witness",()=>assert.equal(acceptEditProposal(proposal,["friend"]).ok,false));
+
+import {parseExternalProposal} from "./edit-contract.mjs";
+ok("external text accepts valid proposal",()=>assert.equal(parseExternalProposal(JSON.stringify(proposal),"friend").ok,true));
+ok("external text rejects malformed JSON",()=>assert.equal(parseExternalProposal("{","friend").ok,false));
+ok("external text rejects oversized JSON",()=>assert.equal(parseExternalProposal(JSON.stringify(proposal)+" ".repeat(4096),"friend").ok,false));
+ok("external text rejects wrong witness and invented facts",()=>{assert.equal(parseExternalProposal(JSON.stringify(proposal),"worker").ok,false);assert.equal(parseExternalProposal(JSON.stringify({...proposal,facts:["invented"]}),"friend").ok,false)});
