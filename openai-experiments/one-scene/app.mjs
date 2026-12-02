@@ -1,7 +1,7 @@
 import {shotProvenance,SHOT_PROVENANCE} from "./evidence.mjs";
 import {auditVisibleEvidence,compareVisibleEvidence} from "./coverage.mjs";
 import {FACTS,SHOTS,PERSPECTIVES,makeCut} from "./story.mjs";
-import {acceptEditProposal} from "./edit-contract.mjs";
+import {acceptEditProposal,parseExternalProposal} from "./edit-contract.mjs";
 import {shotDuration,nextShotIndex,shotAnnouncement,filmstripKeyTarget} from "./playback.mjs";
 
 const $=selector=>document.querySelector(selector);
@@ -299,10 +299,7 @@ function init(){
   importStatus.setAttribute("role","status");
   for(const node of [importLabel,importButton,importStatus])anchor.parentNode.insertBefore(node,anchor);
   importButton.addEventListener("click",()=>{
-    let proposal;
-    if(importInput.value.length>4096){importStatus.textContent="Proposal too long.";return}
-    try{proposal=JSON.parse(importInput.value)}catch{importStatus.textContent="Invalid JSON. Current cut unchanged.";return}
-    const result=acceptEditProposal(proposal,state.pov);
+    const result=parseExternalProposal(importInput.value,state.pov);
     if(!result.ok){importStatus.textContent="Rejected: "+result.errors.join("; ")+". Current cut unchanged.";return}
     stopPlayback();state.preview=result.edit;state.previewOrigin="import";
     state.focus="auto";state.index=0;render();
