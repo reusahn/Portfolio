@@ -80,3 +80,7 @@ The storyboard source accepts pasted JSON (maximum 4096 characters), checks the 
 
 ## 2026-12-01 — Strict imported identifier types
 The contract now rejects non-string caption IDs and requested witness identifiers, and checks witness names as own properties. This prevents JSON arrays being coerced into approved caption keys and inherited property names entering the witness lookup. Four regression checks are registered (65 total); execution not verified. See [daily review](DAILY_DISCUSSIONS/2026-12-01.md).
+
+
+## 2026-12-02 — Testable external text boundary
+The UI now uses parseExternalProposal from the existing contract before changing playback state. Four new checks are registered (69 total); four equivalent isolated V8 checks passed using retrieved source with adapted module syntax. Full Node/CI and browser state preservation remain unverified. See [daily review](DAILY_DISCUSSIONS/2026-12-02.md).
