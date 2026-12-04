@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonghoon Ahn | Realtime Animation Portfolio</title>
+  <meta name="description" content="Jonghoon Ahn’s portfolio in real-time character production, Unreal Engine cinematics, and animated filmmaking.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f1e8;
+      --muted: #b9bdb4;
+      --paper: #141813;
+      --panel: #1a1f18;
+      --line: #373e33;
+      --mint: #d0efaf;
+      --dark-mint: #192714;
+      --gutter: clamp(1.25rem, 5.8vw, 5.6rem);
+      --body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --display: "Georgia", "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body); }
+    a { color: inherit; }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    [id] { scroll-margin-top: 1.25rem; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 5px; }
+    ::selection { background: var(--mint); color: var(--dark-mint); }
+
+    .container { width: min(100% - 2 * var(--gutter), 82rem); margin-inline: auto; }
+    .skip-link { position: absolute; top: 0; left: 1rem; z-index: 5; transform: translateY(-130%); }
+    .skip-link:focus { transform: translateY(.5rem); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .container { min-height: 4.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+    .wordmark { text-decoration: none; font-size: 1.125rem; font-weight: 650; letter-spacing: -.03em; white-space: nowrap; }
+    .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem clamp(.7rem, 2.4vw, 2.1rem); }
+    .site-nav a { text-decoration: none; color: var(--muted); font-size: .875rem; font-weight: 550; }
+    .site-nav a:hover, .site-nav a:focus-visible { color: var(--ink); }
+    .site-nav .nav-contact { padding: .5rem .85rem; border: 1px solid var(--line); color: var(--ink); }
+    .site-nav .nav-contact:hover { border-color: var(--mint); }
+
+    .eyebrow {
+      display: block; color: var(--mint); font-size: .875rem; font-weight: 600;
+      letter-spacing: .105em; text-transform: uppercase;
+    }
+    .hero {
+      display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.28fr); align-items: center;
+      gap: clamp(2rem, 5vw, 5.2rem); padding-block: clamp(2.75rem, 7.5vw, 7rem) clamp(2.5rem, 5vw, 4.75rem);
+    }
+    .hero h1 {
+      font-family: var(--display); font-size: clamp(3.3rem, 6.5vw, 6.8rem);
+      font-weight: 400; letter-spacing: -.077em; line-height: .94; margin-block: 1rem 1.45rem;
+    }
+    .hero h1 span { display: block; color: var(--mint); font-style: italic; }
+    .hero-intro { max-width: 29rem; color: var(--muted); font-size: clamp(1.03rem, 1.5vw, 1.2rem); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.25rem; margin-top: 1.6rem; }
+    .button {
+      display: inline-flex; min-height: 2.8rem; justify-content: center; align-items: center;
+      gap: .7rem; padding: .62rem 1rem; background: var(--mint); color: var(--dark-mint);
+      border: 1px solid transparent; font-weight: 700; font-size: .875rem; text-decoration: none;
+    }
+    .button:hover { background: #e6f8d1; }
+    .secondary-link { text-underline-offset: .28em; text-decoration-thickness: 1px; color: var(--muted); font-size: .9375rem; }
+    .secondary-link:hover { color: var(--mint); }
+    .play {
+      display: inline-block; width: 0; height: 0; border-top: .33rem solid transparent;
+      border-bottom: .33rem solid transparent; border-left: .52rem solid currentColor;
+    }
+    .hero-figure { min-width: 0; }
+    .hero-figure img {
+      width: 100%; aspect-ratio: 1.55; object-fit: cover; object-position: center 46%;
+      background: #252821; border: 1px solid var(--line);
+    }
+    .hero-figure figcaption {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1.25rem;
+      border-bottom: 1px solid var(--line); padding: .7rem 0; color: var(--muted); font-size: .875rem;
+    }
+    .hero-figure figcaption strong { color: var(--ink); font-weight: 600; }
+
+    .section {
+      border-top: 1px solid var(--line); padding-block: clamp(2.25rem, 5vw, 5rem);
+    }
+    .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: .85rem 2.7rem; align-items: end; }
+    .section h2, .closing h2 {
+      font-family: var(--display); font-size: clamp(2.25rem, 4.7vw, 4.5rem);
+      font-weight: 400; letter-spacing: -.056em; line-height: 1.04;
+    }
+    .section-head .eyebrow { margin-bottom: .6rem; }
+    .section-head > p { max-width: 40rem; color: var(--muted); font-size: 1.0625rem; }
+    .project-summary { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.35rem 3rem; margin-top: 2rem; }
+    .project-summary h3, .work-card h3 { font-size: 1.25rem; font-weight: 640; letter-spacing: -.025em; line-height: 1.3; }
+    .project-summary p { color: var(--muted); max-width: 37rem; margin-top: .5rem; }
+    .project-data {
+      display: grid; grid-template-columns: minmax(7rem, .8fr) minmax(0, 2fr);
+      gap: .65rem 1rem; background: var(--panel); border: 1px solid var(--line); padding: clamp(1rem, 2.5vw, 1.65rem);
+    }
+    .project-data dt { font-size: .875rem; color: var(--muted); }
+    .project-data dd { font-size: .9375rem; line-height: 1.45; overflow-wrap: anywhere; }
+
+    .footage { margin-top: 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .footage > summary {
+      display: flex; justify-content: space-between; align-items: center; gap: .65rem; min-height: 3.5rem;
+      cursor: pointer; font-weight: 620; list-style: none;
+    }
+    .footage > summary::-webkit-details-marker { display: none; }
+    .footage > summary .summary-title { display: inline-flex; align-items: center; gap: .75rem; }
+    .footage > summary .play { color: var(--mint); }
+    .footage > summary::after { content: "+"; color: var(--muted); font-size: 1.35rem; font-weight: 400; margin-inline: .45rem; }
+    .footage[open] > summary::after { content: "−"; }
+    .footage figure { width: min(100%, 56rem); margin: .35rem auto 1.15rem; }
+    .player { width: 100%; min-height: 11rem; aspect-ratio: 16 / 9; background: #0b0e09; display: grid; place-items: center; }
+    .player iframe { width: 100%; height: 100%; border: 0; }
+    .footage figcaption { padding-top: .62rem; text-align: right; }
+
+    .workflow-grid, .work-grid { display: grid; gap: 1.05rem; margin-top: 1.75rem; }
+    .workflow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workflow-card, .work-card { border: 1px solid var(--line); background: var(--panel); }
+    .workflow-card img, .work-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #252821; }
+    .workflow-card .rig { object-position: center 32%; }
+    .workflow-card .look { object-position: center; }
+    .workflow-card .performance { object-position: center 33%; }
+    .card-content { padding: clamp(1rem, 2vw, 1.5rem); }
+    .card-content h3 { margin-bottom: .5rem; line-height: 1.25; font-size: 1.15rem; font-weight: 640; }
+    .card-content p { color: var(--muted); }
+    .card-content .work-role { color: var(--mint); font-size: .875rem; font-weight: 550; margin-bottom: .6rem; }
+    .card-content .secondary-link { display: inline-block; margin-top: .8rem; }
+    .workflow-caption { color: var(--muted); font-size: .875rem; margin-top: 1rem; }
+
+    .credits { width: 100%; border-collapse: collapse; margin-top: 1.7rem; text-align: left; }
+    .credits th, .credits td { border-bottom: 1px solid var(--line); padding: .85rem .7rem .85rem 0; vertical-align: top; }
+    .credits thead th { color: var(--muted); font-size: .875rem; font-weight: 570; }
+    .credits tbody th { font-weight: 590; }
+    .credits td:first-child { width: 4.65rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .credits td:last-child { color: var(--muted); }
+
+    .closing {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 1.75rem 3rem; padding-block: clamp(2.25rem, 5vw, 5rem); border-top: 1px solid var(--line);
+    }
+    .closing p { margin-top: .8rem; color: var(--muted); max-width: 35rem; }
+    .closing .button { margin-top: 1.1rem; }
+    .education { border-left: 1px solid var(--line); padding-left: clamp(1rem, 3vw, 2rem); }
+    .education h3 { font-size: 1rem; font-weight: 640; }
+    .education dl { margin-top: .55rem; }
+    .education dt { margin-top: .7rem; font-weight: 590; }
+    .education dd { color: var(--muted); font-size: .9375rem; }
+    footer { border-top: 1px solid var(--line); color: var(--muted); }
+    footer .container {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      min-height: 4.15rem; gap: .65rem 1rem; padding-block: .85rem; font-size: .875rem;
+    }
+    footer a { text-underline-offset: .22em; }
+    footer a:hover { color: var(--mint); }
+
+    @media (max-width: 880px) {
+      .hero { gap: 1.6rem; }
+      .workflow-grid { gap: .65rem; }
+    }
+    @media (max-width: 720px) {
+      .hero, .section-head, .project-summary, .closing { grid-template-columns: 1fr; }
+      .hero { padding-top: 2.45rem; }
+      .hero h1 { font-size: clamp(3.3rem, 11vw, 5.45rem); }
+      .hero-figure img { aspect-ratio: 16 / 10; }
+      .education { padding-left: 0; border-left: 0; }
+      .workflow-grid { grid-template-columns: 1fr; gap: .85rem; }
+      .workflow-card { display: grid; grid-template-columns: minmax(7rem, .95fr) minmax(0, 1.25fr); }
+      .workflow-card img { min-height: 100%; aspect-ratio: auto; }
+      .site-header .container { min-height: 0; padding-block: .8rem; }
+      .site-nav .nav-contact { padding: .32rem .6rem; }
+    }
+    @media (max-width: 475px) {
+      .site-header .container { align-items: start; flex-direction: column; gap: .45rem; }
+      .site-nav { gap: .7rem 1.05rem; }
+      .site-nav .nav-contact { padding: 0; border: 0; }
+      .hero h1 { margin-bottom: 1rem; }
+      .hero-figure img { object-position: center; }
+      .work-grid { grid-template-columns: 1fr; }
+      .workflow-card { display: block; }
+      .workflow-card img { min-height: auto; aspect-ratio: 16 / 9; }
+      .credits th, .credits td { padding-inline-end: .45rem; font-size: .875rem; }
+      .credits td:first-child { width: 2.7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="button skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="wordmark" href="#top">Jonghoon Ahn</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#shininho">Work</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#credits">Credits</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="hero" aria-labelledby="portfolio-title">
+      <div>
+        <p class="eyebrow">Character performance · Unreal Engine</p>
+        <h1 id="portfolio-title">Realtime <span>animation.</span></h1>
+        <p class="hero-intro">I bring digital characters from Maya rigs to Unreal Engine shots, working across character setup, facial performance, and cinematic staging.</p>
+        <div class="actions">
+          <a class="button" href="#footage" data-open-footage><span class="play" aria-hidden="true"></span> Watch Shininho Landing</a>
+          <a class="secondary-link" href="#workflow">See the production workflow</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://jonghoonahn.com/assets/images/media8.png" width="1920" height="1080"
+          alt="Close-up of the Shininho digital character looking down beneath a patterned red hat in a warmly lit shot"
+          fetchpriority="high" decoding="async">
+        <figcaption><strong>Shininho · Character still</strong><span>Artist collaboration with Yaloo · 2024–2026</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="shininho" aria-labelledby="shininho-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Featured work</p>
+          <h2 id="shininho-title">Shininho</h2>
+        </div>
+        <p>Artist Yaloo reconstructed her grandmother as a digital character for exhibition and performance. I contributed to the character pipeline and animated the MetaHuman for <i>Shininho Landing</i>.</p>
+      </div>
+
+      <div class="project-summary">
+        <div>
+          <h3>My contribution</h3>
+          <p>I worked on scan cleanup, Maya character setup, and the character’s integration into Unreal Engine. In Sequencer, I worked with character animation, cameras, and lighting changes for exhibition playback.</p>
+        </div>
+        <dl class="project-data">
+          <dt>2026 credit</dt><dd>MetaHuman Animator, <i>Shininho Landing</i></dd>
+          <dt>Earlier editions</dt><dd>MetaHuman and animation assistance, 2024–2025</dd>
+          <dt>Tools</dt><dd>Maya, MetaHuman, Unreal Engine 5, Sequencer</dd>
+          <dt>Presentation</dt><dd>West Seoul Museum of Art and earlier exhibition editions</dd>
+        </dl>
+      </div>
+
+      <details class="footage" id="footage" data-video="https://player.vimeo.com/video/1185837104?h=15251d947d&amp;title=0&amp;byline=0">
+        <summary><span class="summary-title"><span class="play" aria-hidden="true"></span> Shininho Landing footage</span></summary>
+        <figure>
+          <div class="player" data-player>
+            <noscript><a href="https://player.vimeo.com/video/1185837104?h=15251d947d">Watch Shininho Landing on Vimeo</a></noscript>
+          </div>
+          <figcaption><a class="secondary-link" href="https://jonghoonahn.com/detail_pages/media_8.html">Open the original project documentation</a></figcaption>
+        </figure>
+      </details>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-head">
+        <div><h2 id="workflow-title">From scan to shot</h2></div>
+        <p>Shininho’s working assets show the steps between captured geometry, a rigged character, and a performance staged for the camera.</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card">
+          <img class="rig" src="https://jonghoonahn.com/assets/images/sin3.png" width="1753" height="1041"
+            alt="Shininho’s character mesh and facial controls visible in a rigging viewport" loading="lazy" decoding="async">
+          <div class="card-content">
+            <h3>Geometry and rigging</h3>
+            <p>Prepare the scanned mesh for deformation through Maya topology cleanup, UV work, and body and facial rig setup.</p>
+          </div>
+        </article>
+        <article class="workflow-card">
+          <img class="look" src="https://jonghoonahn.com/assets/images/sin4.jpg" width="640" height="360"
+            alt="A look development image of the Shininho head and hat against a black background" loading="lazy" decoding="async">
+          <div class="card-content">
+            <h3>Identity and look development</h3>
+            <p>Carry the performer’s likeness into MetaHuman and refine texture and material response under production lighting.</p>
+          </div>
+        </article>
+        <article class="workflow-card">
+          <img class="performance" src="https://jonghoonahn.com/assets/images/sin5.png" width="1249" height="1682"
+            alt="Shininho smiling in a portrait study used during character performance development" loading="lazy" decoding="async">
+          <div class="card-content">
+            <h3>Performance and sequencing</h3>
+            <p>Build and review character tracks with the camera and lighting in Sequencer, where each change can be judged in the context of the shot.</p>
+          </div>
+        </article>
+      </div>
+      <p class="workflow-caption">Production images from the Shininho collaboration with Yaloo.</p>
+    </section>
+
+    <section class="section" id="selected-work" aria-labelledby="selected-title">
+      <div class="section-head">
+        <h2 id="selected-title">Selected work</h2>
+        <p>A museum character delivered in Unity and a 3D short directed for the screen.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work-card">
+          <img src="https://jonghoonahn.com/assets/images/interactive2.jpg" width="1920" height="1080"
+            alt="Rendered digital human of the painter Gang Se-hwang in historical Korean clothing" loading="lazy" decoding="async">
+          <div class="card-content">
+            <p class="work-role">Technical Director · 2022</p>
+            <h3>Gang Se-hwang AI Docent</h3>
+            <p>Developed a museum character pipeline spanning Maya assets, captured motion, and live animation triggers in Unity.</p>
+            <a class="secondary-link" href="https://jonghoonahn.com/detail_pages/interactive_2.html">View the docent project</a>
+          </div>
+        </article>
+        <article class="work-card">
+          <img src="https://jonghoonahn.com/assets/images/film5.jpg" width="1920" height="1080"
+            alt="A character from Mythomania beside the film title against a blue sky" loading="lazy" decoding="async">
+          <div class="card-content">
+            <p class="work-role">Director · 2024</p>
+            <h3>Mythomania</h3>
+            <p>Directed a four-minute 3D animated short. Framing, held reactions, and the pacing of a small ensemble carry the tension on a drifting raft.</p>
+            <a class="secondary-link" href="https://jonghoonahn.com/detail_pages/film_5.html">View the short film</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="credits" aria-labelledby="credits-title">
+      <div class="section-head">
+        <h2 id="credits-title">Production credits</h2>
+        <p>Credited roles across character production, real-time installation, and animated filmmaking.</p>
+      </div>
+      <table class="credits" aria-labelledby="credits-title">
+        <thead><tr><th scope="col">Year</th><th scope="col">Project</th><th scope="col">Credit</th></tr></thead>
+        <tbody>
+          <tr><td>2026</td><th scope="row">Shininho Landing</th><td>MetaHuman Animator</td></tr>
+          <tr><td>2025</td><th scope="row">Shininho Docking / World Tour</th><td>MetaHuman Animation Assistant</td></tr>
+          <tr><td>2024</td><th scope="row">Shininho Destiny</th><td>MetaHuman Assistant</td></tr>
+          <tr><td>2024</td><th scope="row">Mythomania</th><td>Director</td></tr>
+          <tr><td>2022</td><th scope="row">Gang Se-hwang AI Docent</th><td>Technical Director</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="closing" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Jonghoon Ahn</h2>
+        <p>Technical artist and filmmaker working in real-time character production and animation.</p>
+        <a class="button" href="mailto:hoonahncloud@gmail.com">Email Jonghoon</a>
+      </div>
+      <div class="education">
+        <h3>Education</h3>
+        <dl>
+          <dt>University of California, Santa Barbara</dt>
+          <dd>PhD student, Media Arts and Technology</dd>
+          <dt>California Institute of the Arts</dt>
+          <dd>MFA, Art and Technology, 2025</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>Jonghoon Ahn · Realtime Animation Portfolio</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+  <script>
+    const footage = document.querySelector('#footage');
+    const player = footage.querySelector('[data-player]');
+
+    footage.addEventListener('toggle', () => {
+      if (!footage.open) {
+        player.replaceChildren();
+        return;
+      }
+
+      const frame = document.createElement('iframe');
+      frame.src = footage.dataset.video;
+      frame.title = 'Shininho Landing footage';
+      frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      frame.allowFullscreen = true;
+      player.replaceChildren(frame);
+    });
+
+    document.querySelector('[data-open-footage]').addEventListener('click', () => {
+      footage.open = true;
+    });
+
+    if (location.hash === '#footage') {
+      footage.open = true;
+    }
+  </script>
+</body>
+</html>
