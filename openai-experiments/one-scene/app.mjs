@@ -298,6 +298,21 @@ function init(){
   const importStatus=el("p","hint");
   importStatus.setAttribute("role","status");
   for(const node of [importLabel,importButton,importStatus])anchor.parentNode.insertBefore(node,anchor);
+  const exampleLabel=el("label","hint","December 5 offline comparison (Friend only): ");
+  const exampleSelect=el("select");
+  const examples=[{"perspective":"friend","shot_order":["chair","door","envelope","hand"],"caption_id":"absence","pace":"linger"},{"perspective":"friend","shot_order":["envelope","hand","door","chair"],"caption_id":"absence","pace":"measured"},{"perspective":"friend","shot_order":["envelope","hand","door","chair"],"caption_id":"silence","pace":"measured"}];
+  for(const [i,name] of ["Existing authored reference","Manually instantiated rule","ChatGPT offline proposal"].entries()){
+    const option=el("option","",name);option.value=String(i);exampleSelect.append(option);
+  }
+  exampleLabel.append(exampleSelect);
+  const loadExample=el("button","secondary-button","LOAD EXAMPLE JSON");
+  loadExample.type="button";
+  const exampleNote=el("p","hint","Loads text only. Select Friend and validate to preview. The ChatGPT example was generated offline on December 5; no live model or fresh human comparison.");
+  for(const node of [exampleLabel,loadExample,exampleNote])anchor.parentNode.insertBefore(node,anchor);
+  loadExample.addEventListener("click",()=>{
+    importInput.value=JSON.stringify(examples[Number(exampleSelect.value)],null,2);
+    importStatus.textContent="Example loaded; select Friend and validate. Current cut unchanged.";
+  });
   importButton.addEventListener("click",()=>{
     const result=parseExternalProposal(importInput.value,state.pov);
     if(!result.ok){importStatus.textContent="Rejected: "+result.errors.join("; ")+". Current cut unchanged.";return}
