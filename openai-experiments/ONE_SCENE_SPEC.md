@@ -84,3 +84,6 @@ The contract now rejects non-string caption IDs and requested witness identifier
 
 ## 2026-12-02 — Testable external text boundary
 The UI now uses parseExternalProposal from the existing contract before changing playback state. Four new checks are registered (69 total); four equivalent isolated V8 checks passed using retrieved source with adapted module syntax. Full Node/CI and browser state preservation remain unverified. See [daily review](DAILY_DISCUSSIONS/2026-12-02.md).
+
+## 2026-12-06 — Loadable offline comparison examples
+The storyboard exposes the three December 5 proposal objects as a labeled selector and Load Example JSON action. Loading fills the existing input without changing the active cut; the visitor must select Friend and explicitly validate. The ChatGPT example is offline, the rule manually instantiated, and the authored reference predates the brief. Exact source readback and isolated V8 parser checks: all three accepted for Friend and rejected for Worker. Browser behavior and full Node QA remain unverified. See [daily review](DAILY_DISCUSSIONS/2026-12-06.md).
